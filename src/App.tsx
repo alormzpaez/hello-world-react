@@ -8,6 +8,13 @@ function App() {
   const [stream, setStream] = useState<MediaStream | null>(null);
 
   const startCamera = async () => {
+    console.log("mediaDevices:", navigator.mediaDevices);
+
+    if (!navigator.mediaDevices) {
+      alert("mediaDevices no está disponible");
+      return;
+    }
+
     try {
       const mediaStream = await navigator.mediaDevices.getUserMedia({
         video: true,
